@@ -249,7 +249,6 @@ car::vif(nps_model)
 # Residual diagnostics
 par(mfrow = c(2, 2)); plot(nps_model); par(mfrow = c(1, 1))
 
-sessionInfo()
 
 # ------------------------------------------------------------
 # 8. Key portfolio findings
@@ -294,6 +293,7 @@ print(
   )
 )
 
+
 # ------------------------------------------------------------
 # 9. Portfolio visualizations
 # ------------------------------------------------------------
@@ -304,36 +304,42 @@ if (!dir.exists("figures")) {
 }
 
 # Chart 1: Salary vs. NPS
+# Note: points are slightly jittered and semi-transparent for visibility.
+# The regression line is fitted to the original, unjittered data.
 png("figures/salary_vs_nps.png", width = 900, height = 600)
 plot(
   TechSales$Salary,
-  TechSales$NPS,
+  jitter(TechSales$NPS, amount = 0.25),
   xlab = "Salary",
   ylab = "NPS",
   main = "Salary vs. NPS",
   pch = 16,
-  cex = 0.5
+  cex = 0.5,
+  col = rgb(0, 0, 0, 0.08)
 )
 abline(
   lm(NPS ~ Salary, data = TechSales),
-  lwd = 2
+  lwd = 3,
+  col = "red"
 )
 dev.off()
 
 # Chart 2: Certificates vs. NPS
 png("figures/certificates_vs_nps.png", width = 900, height = 600)
 plot(
-  TechSales$Certficates,
-  TechSales$NPS,
+  jitter(TechSales$Certficates, amount = 0.2),
+  jitter(TechSales$NPS, amount = 0.25),
   xlab = "Number of Certificates",
   ylab = "NPS",
   main = "Certificates vs. NPS",
   pch = 16,
-  cex = 0.5
+  cex = 0.5,
+  col = rgb(0, 0, 0, 0.08)
 )
 abline(
   lm(NPS ~ Certficates, data = TechSales),
-  lwd = 2
+  lwd = 3,
+  col = "red"
 )
 dev.off()
 
@@ -345,15 +351,20 @@ personality_nps <- aggregate(
 )
 
 png("figures/nps_by_personality.png", width = 900, height = 600)
-barplot(
+bp <- barplot(
   personality_nps$NPS,
   names.arg = personality_nps$Personality,
   xlab = "Personality Type",
   ylab = "Average NPS",
   main = "Average NPS by Personality Type",
-  ylim = c(0, 10)
+  ylim = c(0, max(personality_nps$NPS) * 1.15)
+)
+text(
+  bp,
+  personality_nps$NPS,
+  labels = round(personality_nps$NPS, 2),
+  pos = 3
 )
 dev.off()
 
 # End of analysis
-
