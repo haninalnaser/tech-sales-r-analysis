@@ -221,6 +221,37 @@ aggregate(NPS ~ College, data = TechSales, FUN = mean)
 aggregate(NPS ~ Personality, data = TechSales, FUN = mean)
 
 # ------------------------------------------------------------
+# 7b. Inference and modeling
+# ------------------------------------------------------------
+
+# Group differences: personality
+anova_pers <- aov(NPS ~ factor(Personality), data = TechSales)
+summary(anova_pers)
+TukeyHSD(anova_pers)
+kruskal.test(NPS ~ factor(Personality), data = TechSales)
+
+# Effect size (eta squared)
+ss <- summary(anova_pers)[[1]][["Sum Sq"]]
+eta_sq <- ss[1] / sum(ss)
+cat("Eta squared (Personality):", round(eta_sq, 3), "\n")
+
+# Multiple regression
+nps_model <- lm(
+  NPS ~ Salary + Certficates + Feedback + Years + Age +
+    factor(College) + factor(Female) + factor(Business) + factor(Personality),
+  data = TechSales
+)
+summary(nps_model)
+
+# Multicollinearity check (install.packages("car") if needed)
+car::vif(nps_model)
+
+# Residual diagnostics
+par(mfrow = c(2, 2)); plot(nps_model); par(mfrow = c(1, 1))
+
+sessionInfo()
+
+# ------------------------------------------------------------
 # 8. Key portfolio findings
 # ------------------------------------------------------------
 
