@@ -67,7 +67,7 @@ The results suggest where to focus further investigation into compensation, cert
 - **Possible confounding.** Variables such as salary, certifications, and experience likely overlap with each other.
 - **Large-sample caution.** With nearly 22,000 observations, very small differences can be statistically significant, so effect sizes matter more than p-values.
 - **Responsible use.** Gender and personality variables were analyzed descriptively only. These results should not be used to make hiring, promotion, or evaluation decisions about individuals.
-- *[Add how NPS was measured, e.g. customer-reported survey, if known.]*
+
  
 ## Tools
  
@@ -105,8 +105,8 @@ The source dataset (`BigDataFiles.xlsx`, sheet `TechSales_Reps`) is not included
 2. Install the required packages: `install.packages(c("readxl", "car"))`
 3. Place `BigDataFiles.xlsx` in the same folder as `tech_sales_analysis.R`.
 4. Open the script in RStudio and run it from top to bottom. Charts are saved to the `figures/` folder.
-
- ## Author
  
-*Hanin AlNaser* · M.S. Business Analytics, Anderson University · *alnaserhanin16@gmail.com*
+## Author
+ 
+*Hanin AlNaser* · M.S. Business Analytics, Anderson University · *https://www.linkedin.com/in/hanin-a-31aa03155/*
  
