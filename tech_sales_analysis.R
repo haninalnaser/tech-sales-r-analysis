@@ -249,7 +249,6 @@ car::vif(nps_model)
 # Residual diagnostics
 par(mfrow = c(2, 2)); plot(nps_model); par(mfrow = c(1, 1))
 
-
 # ------------------------------------------------------------
 # 8. Key portfolio findings
 # ------------------------------------------------------------
@@ -292,7 +291,6 @@ print(
     FUN = mean
   )
 )
-
 
 # ------------------------------------------------------------
 # 9. Portfolio visualizations
